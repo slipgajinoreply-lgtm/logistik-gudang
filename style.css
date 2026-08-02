@@ -328,6 +328,9 @@ textarea { resize: vertical; }
   justify-content: center;
   z-index: 100;
 }
+.loading-overlay[hidden] {
+     display: none;
+   }
 .spinner {
   width: 36px;
   height: 36px;
