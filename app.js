@@ -1,5 +1,5 @@
 // ============ KONFIGURASI ============
-const API_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzGGgrc4uss7J661uaqu2fgOkiap6u97z4v5q8s_Ds9nfuO-p2CgCmCDEYK6FPnqa8x/exec';
 
 const BULAN_NAMA = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const QTY_MAX_WARNING = 9999;
