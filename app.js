@@ -18,11 +18,15 @@ function apiGet(action, params) {
   const qs = new URLSearchParams(Object.assign({ action }, params || {})).toString();
   return fetch(API_URL + '?' + qs).then(r => r.json());
 }
-function apiPost(action, body) {
+function apiPost(action, body, retry) {
   return fetch(API_URL, {
     method: 'POST',
     body: JSON.stringify(Object.assign({ action }, body))
-  }).then(r => r.json());
+  }).then(r => r.json())
+    .catch(err => {
+      if (!retry) return apiPost(action, body, true);
+      throw err;
+    });
 }
 
 function showLoading(show) {
