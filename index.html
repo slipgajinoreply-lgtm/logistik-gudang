@@ -82,7 +82,7 @@
         <select id="filterKategori"><option value="">Semua Kategori</option></select>
         <select id="filterSubKategori"><option value="">Semua Sub Kategori</option></select>
       </div>
-      <div id="barangList" class="list"></div>
+      <div id="barangList" class="table-wrap"></div>
     </div>
   </section>
 
@@ -94,26 +94,26 @@
         <label class="field">
           <span>Cari Barang (kode/nama)</span>
           <input id="masukBarangSearch" type="text" placeholder="Ketik kode, contoh: 382" autocomplete="off">
-          <div id="masukAutocomplete" class="autocomplete-list" hidden></div>
         </label>
-        <label class="field"><span>Kode Barang Terpilih</span><input id="masukKodeBarang" type="text" readonly></label>
-        <label class="field"><span>Qty</span><input id="masukQty" type="number" min="1"></label>
-        <button id="btnTambahItemMasuk" class="btn btn-secondary btn-block">+ Input Item</button>
+        <div id="masukAutocomplete" class="table-wrap autocomplete-table" hidden></div>
       </div>
 
-      <div id="masukItemList" class="item-list"></div>
+      <div class="card">
+        <p class="card-title">Item Ditambahkan</p>
+        <div id="masukItemList" class="table-wrap"></div>
+      </div>
 
       <div class="card">
-        <label class="field"><span>Diterima Oleh</span><input id="masukDiterimaOleh" type="text"></label>
-        <label class="field"><span>Diterima Dari</span><input id="masukDiterimaDari" type="text" placeholder="Nama toko / orang"></label>
+        <label class="field"><span>Diterima Oleh</span><input id="masukDiterimaOleh" type="text" list="dlDiterimaOleh" autocomplete="off"><datalist id="dlDiterimaOleh"></datalist></label>
+        <label class="field"><span>Diterima Dari</span><input id="masukDiterimaDari" type="text" placeholder="Nama toko / orang" list="dlDiterimaDari" autocomplete="off"><datalist id="dlDiterimaDari"></datalist></label>
         <label class="field"><span>Keterangan</span><textarea id="masukKeterangan" rows="2"></textarea></label>
 
         <label class="field"><span>Foto Nota</span>
-          <input id="masukFotoNota" type="file" accept="image/*" capture="environment">
+          <input id="masukFotoNota" type="file" accept="image/*">
           <img id="masukFotoNotaPreview" class="foto-preview" hidden>
         </label>
         <label class="field"><span>Foto Barang</span>
-          <input id="masukFotoBarang" type="file" accept="image/*" capture="environment">
+          <input id="masukFotoBarang" type="file" accept="image/*">
           <img id="masukFotoBarangPreview" class="foto-preview" hidden>
         </label>
 
@@ -131,28 +131,28 @@
         <label class="field">
           <span>Cari Barang (kode/nama)</span>
           <input id="keluarBarangSearch" type="text" placeholder="Ketik kode, contoh: 382" autocomplete="off">
-          <div id="keluarAutocomplete" class="autocomplete-list" hidden></div>
         </label>
-        <label class="field"><span>Kode Barang Terpilih</span><input id="keluarKodeBarang" type="text" readonly></label>
-        <label class="field"><span>Qty</span><input id="keluarQty" type="number" min="1"></label>
-        <button id="btnTambahItemKeluar" class="btn btn-secondary btn-block">+ Input Item</button>
+        <div id="keluarAutocomplete" class="table-wrap autocomplete-table" hidden></div>
       </div>
 
-      <div id="keluarItemList" class="item-list"></div>
+      <div class="card">
+        <p class="card-title">Item Ditambahkan</p>
+        <div id="keluarItemList" class="table-wrap"></div>
+      </div>
       <p id="keluarStokWarning" class="error-text" hidden></p>
 
       <div class="card">
-        <label class="field"><span>Diambil Oleh</span><input id="keluarDiambilOleh" type="text"></label>
-        <label class="field"><span>Diserahkan Oleh</span><input id="keluarDiserahkanOleh" type="text"></label>
-        <label class="field"><span>Nama Project</span><input id="keluarNamaProject" type="text"></label>
+        <label class="field"><span>Diambil Oleh</span><input id="keluarDiambilOleh" type="text" list="dlDiambilOleh" autocomplete="off"><datalist id="dlDiambilOleh"></datalist></label>
+        <label class="field"><span>Diserahkan Oleh</span><input id="keluarDiserahkanOleh" type="text" list="dlDiserahkanOleh" autocomplete="off"><datalist id="dlDiserahkanOleh"></datalist></label>
+        <label class="field"><span>Nama Project</span><input id="keluarNamaProject" type="text" list="dlNamaProject" autocomplete="off"><datalist id="dlNamaProject"></datalist></label>
         <label class="field"><span>Keterangan</span><textarea id="keluarKeterangan" rows="2"></textarea></label>
 
         <label class="field"><span>Foto Nota / Issue Form</span>
-          <input id="keluarFotoNota" type="file" accept="image/*" capture="environment">
+          <input id="keluarFotoNota" type="file" accept="image/*">
           <img id="keluarFotoNotaPreview" class="foto-preview" hidden>
         </label>
         <label class="field"><span>Foto Barang</span>
-          <input id="keluarFotoBarang" type="file" accept="image/*" capture="environment">
+          <input id="keluarFotoBarang" type="file" accept="image/*">
           <img id="keluarFotoBarangPreview" class="foto-preview" hidden>
         </label>
 
@@ -172,10 +172,10 @@
       </div>
       <div id="tab-stokAll" class="tab-panel">
         <input id="stokSearch" class="input-search" type="text" placeholder="Cari barang...">
-        <div id="stokList" class="list"></div>
+        <div id="stokList" class="table-wrap"></div>
       </div>
       <div id="tab-stokReorder" class="tab-panel" hidden>
-        <div id="reorderList" class="list"></div>
+        <div id="reorderList" class="table-wrap"></div>
       </div>
     </div>
   </section>
@@ -188,8 +188,8 @@
         <button class="tab-btn active" data-tab="riwayatIn">Pemasukan</button>
         <button class="tab-btn" data-tab="riwayatOut">Pengeluaran</button>
       </div>
-      <div id="tab-riwayatIn" class="tab-panel"><div id="riwayatInList" class="list"></div></div>
-      <div id="tab-riwayatOut" class="tab-panel" hidden><div id="riwayatOutList" class="list"></div></div>
+      <div id="tab-riwayatIn" class="tab-panel"><div id="riwayatInList" class="table-wrap"></div></div>
+      <div id="tab-riwayatOut" class="tab-panel" hidden><div id="riwayatOutList" class="table-wrap"></div></div>
     </div>
   </section>
 
@@ -211,6 +211,17 @@
 
   <div id="toast" class="toast" hidden></div>
   <div id="loadingOverlay" class="loading-overlay" hidden><div class="spinner"></div></div>
+
+  <div id="confirmModal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <h3>Konfirmasi Simpan</h3>
+      <div id="confirmModalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="btnConfirmCancel" class="btn btn-secondary btn-block">Batal, Cek Lagi</button>
+        <button id="btnConfirmOk" class="btn btn-primary btn-block">Ya, Simpan</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="app.js"></script>
