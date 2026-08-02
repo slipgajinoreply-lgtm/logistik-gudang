@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Logistik Gudang — PT SIP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- ============ LOGIN ============ -->
+  <section id="view-login" class="view">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark">LG</span>
+        <div>
+          <h1>Logistik Gudang</h1>
+          <p class="muted">PT Salim Indokarya Pratama</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Lokasi</span>
+        <select id="loginLokasi"></select>
+      </label>
+
+      <label class="field">
+        <span>PIN</span>
+        <input id="loginPin" type="password" inputmode="numeric" placeholder="••••">
+      </label>
+
+      <button id="btnLogin" class="btn btn-primary btn-block">Masuk</button>
+      <p id="loginError" class="error-text" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ MENU UTAMA ============ -->
+  <section id="view-menu" class="view" hidden>
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="menuLokasiNama">—</div>
+        <div class="topbar-sub" id="menuUserNama">—</div>
+      </div>
+      <button id="btnLogout" class="btn-icon" title="Keluar">⏻</button>
+    </header>
+
+    <div class="menu-grid">
+      <button class="menu-tile" data-view="barang">
+        <span class="menu-icon">📦</span>
+        <span>Database Barang</span>
+      </button>
+      <button class="menu-tile" data-view="masuk">
+        <span class="menu-icon">⬇️</span>
+        <span>Pemasukan</span>
+      </button>
+      <button class="menu-tile" data-view="keluar">
+        <span class="menu-icon">⬆️</span>
+        <span>Pengeluaran</span>
+      </button>
+      <button class="menu-tile" data-view="stok">
+        <span class="menu-icon">📊</span>
+        <span>Sisa Stok</span>
+      </button>
+      <button class="menu-tile" data-view="riwayat">
+        <span class="menu-icon">🕘</span>
+        <span>Riwayat</span>
+      </button>
+      <button class="menu-tile" data-view="export">
+        <span class="menu-icon">🖨️</span>
+        <span>Export Bulanan</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ DATABASE BARANG ============ -->
+  <section id="view-barang" class="view" hidden>
+    <header class="subbar"><button class="btn-back" data-back>←</button><h2>Database Barang</h2></header>
+    <div class="content">
+      <input id="barangSearch" class="input-search" type="text" placeholder="Cari kode atau nama barang...">
+      <div class="filter-row">
+        <select id="filterKategori"><option value="">Semua Kategori</option></select>
+        <select id="filterSubKategori"><option value="">Semua Sub Kategori</option></select>
+      </div>
+      <div id="barangList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ============ PEMASUKAN ============ -->
+  <section id="view-masuk" class="view" hidden>
+    <header class="subbar"><button class="btn-back" data-back>←</button><h2>Pemasukan Barang</h2></header>
+    <div class="content">
+      <div class="card">
+        <label class="field">
+          <span>Cari Barang (kode/nama)</span>
+          <input id="masukBarangSearch" type="text" placeholder="Ketik kode, contoh: 382" autocomplete="off">
+          <div id="masukAutocomplete" class="autocomplete-list" hidden></div>
+        </label>
+        <label class="field"><span>Kode Barang Terpilih</span><input id="masukKodeBarang" type="text" readonly></label>
+        <label class="field"><span>Qty</span><input id="masukQty" type="number" min="1"></label>
+        <button id="btnTambahItemMasuk" class="btn btn-secondary btn-block">+ Input Item</button>
+      </div>
+
+      <div id="masukItemList" class="item-list"></div>
+
+      <div class="card">
+        <label class="field"><span>Diterima Oleh</span><input id="masukDiterimaOleh" type="text"></label>
+        <label class="field"><span>Diterima Dari</span><input id="masukDiterimaDari" type="text" placeholder="Nama toko / orang"></label>
+        <label class="field"><span>Keterangan</span><textarea id="masukKeterangan" rows="2"></textarea></label>
+
+        <label class="field"><span>Foto Nota</span>
+          <input id="masukFotoNota" type="file" accept="image/*" capture="environment">
+          <img id="masukFotoNotaPreview" class="foto-preview" hidden>
+        </label>
+        <label class="field"><span>Foto Barang</span>
+          <input id="masukFotoBarang" type="file" accept="image/*" capture="environment">
+          <img id="masukFotoBarangPreview" class="foto-preview" hidden>
+        </label>
+
+        <button id="btnSimpanMasuk" class="btn btn-primary btn-block" disabled>Simpan</button>
+        <p class="hint">Tombol Simpan aktif setelah 2 foto diupload</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PENGELUARAN ============ -->
+  <section id="view-keluar" class="view" hidden>
+    <header class="subbar"><button class="btn-back" data-back>←</button><h2>Pengeluaran Barang</h2></header>
+    <div class="content">
+      <div class="card">
+        <label class="field">
+          <span>Cari Barang (kode/nama)</span>
+          <input id="keluarBarangSearch" type="text" placeholder="Ketik kode, contoh: 382" autocomplete="off">
+          <div id="keluarAutocomplete" class="autocomplete-list" hidden></div>
+        </label>
+        <label class="field"><span>Kode Barang Terpilih</span><input id="keluarKodeBarang" type="text" readonly></label>
+        <label class="field"><span>Qty</span><input id="keluarQty" type="number" min="1"></label>
+        <button id="btnTambahItemKeluar" class="btn btn-secondary btn-block">+ Input Item</button>
+      </div>
+
+      <div id="keluarItemList" class="item-list"></div>
+      <p id="keluarStokWarning" class="error-text" hidden></p>
+
+      <div class="card">
+        <label class="field"><span>Diambil Oleh</span><input id="keluarDiambilOleh" type="text"></label>
+        <label class="field"><span>Diserahkan Oleh</span><input id="keluarDiserahkanOleh" type="text"></label>
+        <label class="field"><span>Nama Project</span><input id="keluarNamaProject" type="text"></label>
+        <label class="field"><span>Keterangan</span><textarea id="keluarKeterangan" rows="2"></textarea></label>
+
+        <label class="field"><span>Foto Nota / Issue Form</span>
+          <input id="keluarFotoNota" type="file" accept="image/*" capture="environment">
+          <img id="keluarFotoNotaPreview" class="foto-preview" hidden>
+        </label>
+        <label class="field"><span>Foto Barang</span>
+          <input id="keluarFotoBarang" type="file" accept="image/*" capture="environment">
+          <img id="keluarFotoBarangPreview" class="foto-preview" hidden>
+        </label>
+
+        <button id="btnSimpanKeluar" class="btn btn-primary btn-block" disabled>Simpan</button>
+        <p class="hint">Tombol Simpan aktif setelah 2 foto diupload</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SISA STOK / DASHBOARD ============ -->
+  <section id="view-stok" class="view" hidden>
+    <header class="subbar"><button class="btn-back" data-back>←</button><h2>Sisa Stok</h2></header>
+    <div class="content">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="stokAll">Semua Stok</button>
+        <button class="tab-btn" data-tab="stokReorder">Perlu Order</button>
+      </div>
+      <div id="tab-stokAll" class="tab-panel">
+        <input id="stokSearch" class="input-search" type="text" placeholder="Cari barang...">
+        <div id="stokList" class="list"></div>
+      </div>
+      <div id="tab-stokReorder" class="tab-panel" hidden>
+        <div id="reorderList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RIWAYAT ============ -->
+  <section id="view-riwayat" class="view" hidden>
+    <header class="subbar"><button class="btn-back" data-back>←</button><h2>Riwayat Transaksi</h2></header>
+    <div class="content">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="riwayatIn">Pemasukan</button>
+        <button class="tab-btn" data-tab="riwayatOut">Pengeluaran</button>
+      </div>
+      <div id="tab-riwayatIn" class="tab-panel"><div id="riwayatInList" class="list"></div></div>
+      <div id="tab-riwayatOut" class="tab-panel" hidden><div id="riwayatOutList" class="list"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPORT BULANAN ============ -->
+  <section id="view-export" class="view" hidden>
+    <header class="subbar"><button class="btn-back" data-back>←</button><h2>Export Rekonsiliasi</h2></header>
+    <div class="content">
+      <div class="card">
+        <label class="field"><span>Bulan</span>
+          <select id="exportBulan"></select>
+        </label>
+        <label class="field"><span>Tahun</span>
+          <input id="exportTahun" type="number">
+        </label>
+        <button id="btnExportPdf" class="btn btn-primary btn-block">Generate PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="loadingOverlay" class="loading-overlay" hidden><div class="spinner"></div></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
